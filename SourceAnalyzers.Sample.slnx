@@ -14,7 +14,10 @@
     <Project Path="src/TUnit.Sample.ServiceDefaults/TUnit.Sample.ServiceDefaults.csproj" />
     <Project Path="src/TUnit.Sample.Web/TUnit.Sample.Web.csproj" />
   </Folder>
-  <Folder Name="/src/Analyzers/" />
+  <Folder Name="/src/Analyzers/">
+    <Project Path="src/Analyzers/SourceAnalyzers.Sample.Analyzers/SourceAnalyzers.Sample.Analyzers.csproj" />
+    <Project Path="src/Analyzers/SourceAnalyzers.Sample.CodeFixers/SourceAnalyzers.Sample.CodeFixers.csproj" />
+  </Folder>
   <Folder Name="/test/">
     <Project Path="test/TUnit.Sample.ApiService.Tests/TUnit.Sample.ApiService.Tests.csproj" />
     <Project Path="test/TUnit.Sample.Web.Tests/TUnit.Sample.Web.Tests.csproj" />

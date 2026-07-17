@@ -1,5 +1,4 @@
 ﻿using Bogus;
-using TUnit.Mocks.Generated.TUnit.Sample.ApiService.Services;
 using TUnit.Sample.ApiService.Endpoints.Books;
 using TUnit.Sample.ApiService.Services;
 using PersonEntity=TUnit.Sample.Domain.Person;
@@ -16,12 +15,13 @@ public class BookServiceTests : CoreIntegrationTestBase
         .RuleFor(p => p.FirstName, f => f.Name.FirstName())
         .RuleFor(p => p.LastName, f => f.Name.LastName())
         .RuleFor(p => p.BirthDate, f => f.Date.Past(50).ToUniversalTime());
-    
+
+    private readonly IIsbnFormatterMock _formatter = IIsbnFormatter.Mock();
+
     // Source generated interfaces
     private readonly IBookEventPublisherMock _publisher = IBookEventPublisher.Mock();
-    private readonly IIsbnFormatterMock _formatter = IIsbnFormatter.Mock();
     private readonly IDateTimeProviderMock _timeProvider = IDateTimeProvider.Mock();
-    
+
     static BookServiceTests()
     {
         Randomizer.Seed = new Random(Seed);
@@ -40,7 +40,7 @@ public class BookServiceTests : CoreIntegrationTestBase
             return Task.FromException(exception);
         }
     }
-    
+
     [Test]
     public async Task Insert_OnValidCreation_ShouldPublishEvent()
     {
