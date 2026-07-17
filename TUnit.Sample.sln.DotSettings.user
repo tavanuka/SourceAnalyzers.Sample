@@ -10,6 +10,17 @@
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=e1e46fe4_002Da01f_002D45cb_002D8125_002D98008586a589/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from &amp;lt;test&amp;gt;\&amp;lt;Integration tests&amp;gt;\&amp;lt;TUnit.Sample.WebApi.IntegrationTests&amp;gt;" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;Project Location="D:\repos\TUnit.Sample\test\TUnit.Sample.WebApi.IntegrationTests" Presentation="&amp;lt;test&amp;gt;\&amp;lt;Integration tests&amp;gt;\&amp;lt;TUnit.Sample.WebApi.IntegrationTests&amp;gt;" /&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
+	<s:Boolean x:Key="/Default/UnloadedProject/UnloadedProjects/=37ec4fdb_002D390b_002Db775_002D5c9d_002D0de9e563ac8d_0023TUnit_002ESample_002EApiService/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/UnloadedProject/UnloadedProjects/=4a2c1c5d_002D868a_002Dcfa3_002D3e4f_002Dd424c13af88f_0023TUnit_002ESample_002EAppHost/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/UnloadedProject/UnloadedProjects/=59ec432b_002D2d1b_002Dff83_002D34f3_002Dc4588aab2cfd_0023TUnit_002ESample_002EAppHost_002EIntegrationTests/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/UnloadedProject/UnloadedProjects/=6f2b8e2e_002Dfa01_002D23ab_002Da3f6_002Deaccc7db2a1a_0023TUnit_002ESample_002EWeb_002ETests/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/UnloadedProject/UnloadedProjects/=7316bff3_002D84ac_002D3233_002Df383_002D7fa9364116e9_0023TUnit_002ESample_002EDomain/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/UnloadedProject/UnloadedProjects/=79ee3391_002D16b2_002Dca6f_002D45f4_002De23745d05956_0023TUnit_002ESample_002EApiService_002ETests/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/UnloadedProject/UnloadedProjects/=7af018cf_002Dfb76_002Da9e9_002Dec62_002D5b35f34fafda_0023TUnit_002ESample_002EInfrastructure/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/UnloadedProject/UnloadedProjects/=7cb23213_002De1fd_002D23a3_002D6c97_002D6641930969a4_0023TUnit_002ESample_002EServiceDefaults/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/UnloadedProject/UnloadedProjects/=848c9b19_002D66b0_002D0a61_002D7b6d_002D71b4c706ac7f_0023TUnit_002ESample_002ECommon/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/UnloadedProject/UnloadedProjects/=cac20fe3_002D17a7_002De1d4_002D231b_002De6824bd62ab1_0023TUnit_002ESample_002EWeb/@EntryIndexedValue">True</s:Boolean>
+	<s:Boolean x:Key="/Default/UnloadedProject/UnloadedProjects/=d758ebcb_002D53f9_002D816a_002Dd7c2_002D2d8e5b79edee_0023TUnit_002ESample_002EApiService_002EIntegrationTests/@EntryIndexedValue">True</s:Boolean>
 	
 	
 	
