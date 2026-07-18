@@ -9,15 +9,6 @@ namespace SourceAnalyzers.Sample.Analyzers.Generators.Permissions;
 internal sealed partial class PermissionsModuleGenerator
 {
 
-    private static readonly (string Name, string Suffix, int Flag)[] PermissionKinds =
-    {
-        ("Create", "create", FlagCreate),
-        ("Read", "read", FlagRead),
-        ("Update", "update", FlagUpdate),
-        ("Delete", "delete", FlagDelete),
-        ("Admin", "admin", FlagAdmin),
-    };
-
     private static string HintName(PermissionModuleModel model)
     {
         var fullName = model.Namespace is null
@@ -59,7 +50,7 @@ internal sealed partial class PermissionsModuleGenerator
         document.WriteLineNoTabs(string.Empty);
 
         var emitted = new List<string>();
-        foreach (var (name, suffix, flag) in PermissionKinds)
+        foreach (var (name, suffix, flag) in PermissionVocabulary.PermissionKinds)
         {
             if ((model.Permissions & flag) == 0)
                 continue;

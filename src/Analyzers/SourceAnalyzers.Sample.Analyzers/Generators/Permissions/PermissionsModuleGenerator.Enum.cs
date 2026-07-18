@@ -2,14 +2,6 @@ namespace SourceAnalyzers.Sample.Analyzers.Generators.Permissions;
 
 internal sealed partial class PermissionsModuleGenerator
 {
-    private const int FlagCreate = 1 << 0;
-    private const int FlagRead = 1 << 1;
-    private const int FlagUpdate = 1 << 2;
-    private const int FlagDelete = 1 << 3;
-    private const int FlagAdmin = 1 << 4;
-    private const int FlagCrud = FlagCreate | FlagRead | FlagUpdate | FlagDelete;
-    private const int FlagAll = FlagCrud | FlagAdmin;
-
     //language=C#
     private static readonly string PermissionsModuleEnumFlags =
         $$"""
@@ -22,11 +14,11 @@ internal sealed partial class PermissionsModuleGenerator
           internal enum PermissionsFlag
           {
               None = 0,
-              Create = {{FlagCreate}},
-              Read = {{FlagRead}},
-              Update = {{FlagUpdate}},
-              Delete = {{FlagDelete}},
-              Admin = {{FlagAdmin}},
+              Create = {{PermissionVocabulary.FlagCreate}},
+              Read = {{PermissionVocabulary.FlagRead}},
+              Update = {{PermissionVocabulary.FlagUpdate}},
+              Delete = {{PermissionVocabulary.FlagDelete}},
+              Admin = {{PermissionVocabulary.FlagAdmin}},
               Crud = Create | Read | Update | Delete,
               All = Crud | Admin,
           }

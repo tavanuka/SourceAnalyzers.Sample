@@ -1,39 +1,62 @@
 using Microsoft.CodeAnalysis;
+using System.Collections.Immutable;
 
 namespace SourceAnalyzers.Sample.Analyzers.Diagnostics;
 
 /// <summary>
-/// Single source of truth for the generator/analyzer diagnostics: the descriptors live here, and each
-/// rule exposes a factory that builds a ready-to-report <see cref="Diagnostic"/> from its arguments.
+///     Single source of truth for the generator/analyzer diagnostics: the descriptors live here, and each
+///     rule exposes a factory that builds a ready-to-report <see cref="Diagnostic" /> from its arguments.
 /// </summary>
 internal static class DiagnosticsCatalog
 {
-    private static readonly DiagnosticDescriptor MustBePartial = new(
-        id: RuleIdentifiers.MustBePartial,
-        title: "Permission module must be partial",
-        messageFormat: "'{0}' is marked [PermissionsModule] but is not partial, so no permission members were generated",
-        category: RuleCategories.DevwareDomain,
-        defaultSeverity: DiagnosticSeverity.Error,
-        isEnabledByDefault: true);
+
+    private static readonly DiagnosticDescriptor _mustBePartial = new(
+        RuleIdentifiers.MustBePartial,
+        "Permission module must be partial",
+        "'{0}' is marked [PermissionsModule] but is not partial, so no permission members were generated",
+        RuleCategories.DevwareDomain,
+        DiagnosticSeverity.Error,
+        true);
 
     private static readonly DiagnosticDescriptor NoPermissionsSelected = new(
-        id: RuleIdentifiers.NoPermissionsSelected,
-        title: "Permission module declares no permissions",
-        messageFormat: "Permission module '{0}' selects no permissions; only the module key was generated",
-        category: RuleCategories.DevwareDomain,
-        defaultSeverity: DiagnosticSeverity.Warning,
-        isEnabledByDefault: true);
+        RuleIdentifiers.NoPermissionsSelected,
+        "Permission module declares no permissions",
+        "Permission module '{0}' selects no permissions; only the module key was generated",
+        RuleCategories.DevwareDomain,
+        DiagnosticSeverity.Warning,
+        true);
 
     private static readonly DiagnosticDescriptor DuplicateModuleKey = new(
-        id: RuleIdentifiers.DuplicateModuleKey,
-        title: "Duplicate permission module key",
-        messageFormat: "Module key '{0}' is declared by more than one permission module; keys must be unique",
-        category: RuleCategories.DevwareDomain,
-        defaultSeverity: DiagnosticSeverity.Warning,
-        isEnabledByDefault: true);
+        RuleIdentifiers.DuplicateModuleKey,
+        "Duplicate permission module key",
+        "Module key '{0}' is declared by more than one permission module; keys must be unique",
+        RuleCategories.DevwareDomain,
+        DiagnosticSeverity.Warning,
+        true);
+
+    public static readonly DiagnosticDescriptor UnknownPermissionRule = new(
+        RuleIdentifiers.UnknownPermission,
+        "Unknown permission",
+        "Permission '{0}' is not referenced in any of the permission modules; did you mean '{1}'?",
+        RuleCategories.DevwareDomain,
+        DiagnosticSeverity.Error,
+        true);
+
+    public static Diagnostic UnknownPermission(Location? location, string permissionName, string didYouMean, bool offerFix)
+    {
+        var properties = offerFix
+            ? ImmutableDictionary<string, string?>.Empty.Add(PermissionDiagnosticProperties.Suggestion, didYouMean)
+            : ImmutableDictionary<string, string?>.Empty;
+        
+        return Diagnostic.Create(UnknownPermissionRule,
+            location,
+            properties: properties,
+            permissionName,
+            didYouMean);
+    }
 
     public static Diagnostic ClassMustBePartial(Location? location, string className)
-        => Create(MustBePartial, location, className);
+        => Create(_mustBePartial, location, className);
 
     public static Diagnostic ModuleHasNoPermissions(Location? location, string moduleKey)
         => Create(NoPermissionsSelected, location, moduleKey);

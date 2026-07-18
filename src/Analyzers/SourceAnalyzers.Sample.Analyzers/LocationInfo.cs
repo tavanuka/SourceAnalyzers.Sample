@@ -4,9 +4,9 @@ using Microsoft.CodeAnalysis.Text;
 namespace SourceAnalyzers.Sample.Analyzers;
 
 /// <summary>
-/// A value-equatable surrogate for <see cref="Location"/>. Storing the raw <see cref="Location"/> (or a
-/// <see cref="SyntaxNode"/>) in an incremental model roots the syntax tree and breaks caching; this keeps
-/// only primitives/structs and rebuilds the location at report time.
+///     A value-equatable surrogate for <see cref="Location" />. Storing the raw <see cref="Location" /> (or a
+///     <see cref="SyntaxNode" />) in an incremental model roots the syntax tree and breaks caching; this keeps
+///     only primitives/structs and rebuilds the location at report time.
 /// </summary>
 internal readonly record struct LocationInfo(string FilePath, TextSpan TextSpan, LinePositionSpan LineSpan)
 {

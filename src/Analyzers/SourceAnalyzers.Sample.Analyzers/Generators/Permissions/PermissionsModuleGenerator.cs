@@ -31,12 +31,12 @@ internal sealed partial class PermissionsModuleGenerator : IIncrementalGenerator
                 transform: static (context, _) => Extract(context))
             .Where(static model => model is not null)
             .Select(static (model, _) => model!.Value);
-        
-        context.RegisterSourceOutput(modules, static (context, model) => Execute(context, model));
-        
+
+        context.RegisterSourceOutput(modules, action: static (context, model) => Execute(context, model));
+
         context.RegisterSourceOutput(
             modules.Collect(),
-            static (context, models) => ReportDuplicateModuleKeys(context, models));
+            action: static (context, models) => ReportDuplicateModuleKeys(context, models));
     }
 
     #endregion
@@ -63,31 +63,12 @@ internal sealed partial class PermissionsModuleGenerator : IIncrementalGenerator
             ? containingNamespace.ToDisplayString()
             : null;
 
-        var moduleKey = ReadModuleName(moduleAttribute) ?? moduleSymbol.Name.ToLowerInvariant();
-        var permissions = ReadPermissions(moduleAttribute);
+        var moduleKey = PermissionVocabulary.ReadModuleName(moduleAttribute) ?? moduleSymbol.Name.ToLowerInvariant();
+        var permissions = PermissionVocabulary.ReadPermissions(moduleAttribute);
         var isPartial = declaration.Modifiers.Any(SyntaxKind.PartialKeyword);
         var location = LocationInfo.CreateFrom(declaration.Identifier.GetLocation());
 
         return new PermissionModuleModel(
             @namespace, symbol.Name, symbol.IsStatic, moduleKey, permissions, isPartial, location);
-    }
-
-    private static int ReadPermissions(AttributeData attribute)
-    {
-        foreach (var argument in attribute.ConstructorArguments)
-            if (argument is { Kind: TypedConstantKind.Enum, Value: int raw })
-                return raw & FlagAll;
-
-        return FlagCrud;
-    }
-
-    private static string? ReadModuleName(AttributeData attribute)
-    {
-        foreach (var argument in attribute.ConstructorArguments)
-            if (argument is { Kind: TypedConstantKind.Primitive, Value: string name }
-                && !string.IsNullOrWhiteSpace(name))
-                return name;
-
-        return null;
     }
 }
