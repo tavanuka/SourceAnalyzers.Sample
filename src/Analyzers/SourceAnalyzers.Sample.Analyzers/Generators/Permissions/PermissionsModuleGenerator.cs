@@ -37,6 +37,15 @@ internal sealed partial class PermissionsModuleGenerator : IIncrementalGenerator
         context.RegisterSourceOutput(
             modules.Collect(),
             action: static (context, models) => ReportDuplicateModuleKeys(context, models));
+
+        // Aggregate catalog: the union of every module's keys, plus an ASP.NET Core policy-registration
+        // extension emitted only when Microsoft.AspNetCore.Authorization is referenced by the consumer.
+        var hasAuthorization = context.CompilationProvider.Select(
+            static (compilation, _) => compilation.GetTypeByMetadataName(AuthorizationOptionsMetadataName) is not null);
+
+        context.RegisterSourceOutput(
+            modules.Collect().Combine(hasAuthorization),
+            action: static (context, source) => EmitCatalog(context, (source.Left, source.Right)));
     }
 
     #endregion
